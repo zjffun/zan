@@ -85,10 +85,10 @@ export function PostCard({ post, liked, signedIn }: { post: PostCardData; liked:
           </Link>
           <RelativeTime className="shrink-0" iso={post.created_at} title={dateTimeFormat.format(new Date(post.created_at))} />
           <span className="ml-auto flex shrink-0 items-center gap-3">
-            <span className="inline-flex items-center gap-1 tabular-nums" title="评论">
+            <Link href={`/p/${post.id}`} className="inline-flex items-center gap-1 tabular-nums hover:text-ink" aria-label={`查看详情，${post.comment_count} 条评论`}>
               <CommentIcon className="size-4" />
               {post.comment_count}
-            </span>
+            </Link>
             <LikeButton postId={post.id} count={post.like_count} liked={liked} signedIn={signedIn} />
           </span>
         </div>
