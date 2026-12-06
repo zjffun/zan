@@ -81,7 +81,7 @@ async function TagPage({ params, searchParams }: Pick<PageProps<"/t/[slug]">, "p
         ) : (
           <>
             <PostList items={feed.items} />
-            <Pager path={`/t/${tag.slug}`} page={page} hasMore={feed.hasMore} />
+            <Pager path={`/t/${tag.slug}`} page={page} hasMore={feed.hasMore} totalPages={feed.totalPages} />
           </>
         )}
       </div>

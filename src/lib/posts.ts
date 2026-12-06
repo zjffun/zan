@@ -84,19 +84,24 @@ function toDetail(row: RawPost): PostDetailData {
 export interface PostPage {
   items: PostCardData[];
   hasMore: boolean;
+  totalPages?: number;
 }
 
 const EMPTY_PAGE: PostPage = { items: [], hasMore: false };
 
-type Result = PromiseLike<{ data: unknown; error: { message: string } | null }>;
+type Result = PromiseLike<{ data: unknown; error: { message: string } | null; count?: number | null }>;
 
 /** One page of cards, newest first; asks for one row more than a page to know whether there is a next one. */
 async function cardPage(page: number, run: (range: { from: number; to: number }) => Result): Promise<PostPage> {
   const from = (page - 1) * FEED_PAGE_SIZE;
-  const { data, error } = await run({ from, to: from + FEED_PAGE_SIZE });
+  const { data, error, count } = await run({ from, to: from + FEED_PAGE_SIZE });
   if (error) throw new Error(`could not load posts: ${error.message}`);
   const rows = (data ?? []) as RawPost[];
-  return { items: rows.slice(0, FEED_PAGE_SIZE).map(toCard), hasMore: rows.length > FEED_PAGE_SIZE };
+  return {
+    items: rows.slice(0, FEED_PAGE_SIZE).map(toCard),
+    hasMore: rows.length > FEED_PAGE_SIZE,
+    totalPages: count == null ? undefined : Math.ceil(count / FEED_PAGE_SIZE),
+  };
 }
 
 /**
@@ -114,7 +119,7 @@ export async function getPublicFeed({ tagId, page }: { tagId: string | null; pag
   return cardPage(page, ({ from, to }) => {
     const query = supabase
       .from("posts")
-      .select(tagId ? `${CARD_SELECT}, tagged:post_tags!inner(tag_id)` : CARD_SELECT)
+      .select(tagId ? `${CARD_SELECT}, tagged:post_tags!inner(tag_id)` : CARD_SELECT, { count: "exact" })
       .eq("visibility", "public");
     return (tagId ? query.eq("tagged.tag_id", tagId) : query).order("created_at", { ascending: false }).range(from, to);
   });
@@ -127,7 +132,7 @@ export async function getFollowingFeed(tagIds: string[], page: number): Promise<
   return cardPage(page, ({ from, to }) =>
     supabase
       .from("posts")
-      .select(`${CARD_SELECT}, tagged:post_tags!inner(tag_id)`)
+      .select(`${CARD_SELECT}, tagged:post_tags!inner(tag_id)`, { count: "exact" })
       .eq("visibility", "public")
       .in("tagged.tag_id", tagIds)
       .order("created_at", { ascending: false })

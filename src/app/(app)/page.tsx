@@ -127,7 +127,7 @@ async function Feed({ searchParams }: Pick<PageProps<"/">, "searchParams">) {
         ) : (
           <>
             <PostList items={feed.items} />
-            <Pager path="/" page={page} hasMore={feed.hasMore} params={{ tab }} />
+            <Pager path="/" page={page} hasMore={feed.hasMore} totalPages={feed.totalPages} params={{ tab }} />
           </>
         )}
       </div>
