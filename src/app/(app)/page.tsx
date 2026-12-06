@@ -31,9 +31,9 @@ function FeedSkeleton() {
   return (
     <div aria-hidden>
       <div className="mt-5 h-8 w-64 animate-pulse rounded-lg bg-sunken" />
-      <div className="mt-4 columns-1 gap-3 sm:columns-2 lg:columns-3">
+      <div className="mx-auto mt-4 max-w-2xl space-y-3">
         {[40, 56, 32, 48, 36, 52].map((height, i) => (
-          <div key={i} className="mb-3 animate-pulse break-inside-avoid rounded-xl bg-sunken" style={{ height: `${height * 4}px` }} />
+          <div key={i} className="animate-pulse border-b border-line bg-sunken" style={{ height: `${height * 4}px` }} />
         ))}
       </div>
     </div>

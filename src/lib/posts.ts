@@ -1,6 +1,6 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import { FEED_PAGE_SIZE, teaserOf } from "./feed";
+import { FEED_PAGE_SIZE } from "./feed";
 import { createAnonClient } from "./supabase/anon";
 import { createClient } from "./supabase/server";
 import { commentDocument, commentHtml } from "./comment-html";
@@ -63,7 +63,7 @@ function toCard(row: RawPost): PostCardData {
   return {
     id: row.id,
     author: row.author ?? GONE_AUTHOR,
-    excerpt: teaserOf(row.plain_text),
+    excerpt: row.plain_text,
     cover: row.cover_image,
     source: row.source,
     source_status: row.source_status,

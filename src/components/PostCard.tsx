@@ -8,6 +8,7 @@ import { CommentIcon, LockIcon, PlayIcon } from "./icons";
 import { LikeButton } from "./LikeButton";
 import { RelativeTime } from "./RelativeTime";
 import { TagChip } from "./TagChip";
+import { ExpandablePostText } from "./ExpandablePostText";
 
 const dateTimeFormat = new Intl.DateTimeFormat("zh-CN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Shanghai" });
 
@@ -26,8 +27,8 @@ export function PostCard({ post, liked, signedIn }: { post: PostCardData; liked:
   const excerpt = post.cover && post.excerpt === IMAGE_ONLY_TEXT ? "" : post.excerpt;
 
   return (
-    <article className="card relative mb-3 break-inside-avoid overflow-hidden transition-colors hover:bg-sunken">
-      <Link href={`/p/${post.id}`} className="absolute inset-0 z-10" aria-label={excerpt.replace(/\s+/g, " ") || title || (post.cover ? "查看图片" : "查看详情")} />
+    <article className="relative py-5">
+      <Link href={`/p/${post.id}`} className="absolute inset-0 z-10" aria-label={title || "查看详情"} />
 
       {thumbnail ? (
         <div className="relative aspect-video bg-sunken">
@@ -52,9 +53,9 @@ export function PostCard({ post, liked, signedIn }: { post: PostCardData; liked:
         </div>
       ) : null}
 
-      <div className="space-y-2 p-3.5">
+      <div className="space-y-3">
         {excerpt ? (
-          <p className={`whitespace-pre-line break-words text-sm ${thumbnail || post.cover ? "line-clamp-3" : "line-clamp-6"}`}>{excerpt}</p>
+          <ExpandablePostText text={excerpt} />
         ) : null}
         {source && !thumbnail ? (
           <p className="truncate text-xs text-muted">
