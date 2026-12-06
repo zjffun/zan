@@ -20,7 +20,7 @@ export function ExpandablePostText({ text }: { text: string }) {
 
   return (
     <div>
-      <p ref={preview} id={id} className={`whitespace-pre-wrap break-words text-sm leading-relaxed ${expanded ? "relative z-20" : "line-clamp-5"}`}>
+      <p ref={preview} id={id} className={`whitespace-pre-wrap break-words text-sm leading-relaxed ${expanded ? "relative z-20" : "line-clamp-10"}`}>
         {text}
       </p>
       {overflow || expanded ? (
